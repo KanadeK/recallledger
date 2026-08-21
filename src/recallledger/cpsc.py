@@ -66,8 +66,8 @@ def parse_recall_records(payload: object) -> list[dict]:
             {
                 "recall_id": raw["RecallID"],
                 "recall_number": raw["RecallNumber"],
-                "recall_date": raw["RecallDate"],
-                "last_publish_date": raw["LastPublishDate"],
+                "recall_date": _api_date(raw, "RecallDate", index),
+                "last_publish_date": _api_date(raw, "LastPublishDate", index),
                 "title": raw["Title"],
                 "description": _text(raw, "Description", index),
                 "url": raw["URL"],
@@ -137,4 +137,15 @@ def _text(record: dict, field: str, index: int) -> str:
         return ""
     if not isinstance(value, str):
         raise RecallLedgerError(f"CPSC record {index} field {field} must be text")
+    return value
+
+
+def _api_date(record: dict, field: str, index: int) -> str:
+    value = _text(record, field, index)
+    try:
+        parsed = date.fromisoformat(value[:10])
+    except ValueError as error:
+        raise RecallLedgerError(f"CPSC record {index} field {field} has an invalid date") from error
+    if parsed.isoformat() != value[:10]:
+        raise RecallLedgerError(f"CPSC record {index} field {field} has an invalid date")
     return value

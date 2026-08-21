@@ -116,7 +116,11 @@ def import_inventory_csv(connection: sqlite3.Connection, path: str | Path) -> in
                 )
             if values["purchase_date"]:
                 try:
-                    date.fromisoformat(values["purchase_date"])
+                    if (
+                        date.fromisoformat(values["purchase_date"]).isoformat()
+                        != values["purchase_date"]
+                    ):
+                        raise ValueError
                 except ValueError as error:
                     raise RecallLedgerError(
                         f"inventory CSV row {line_number} purchase_date must be YYYY-MM-DD"

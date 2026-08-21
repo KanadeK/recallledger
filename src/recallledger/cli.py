@@ -69,7 +69,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         arguments.handler(arguments)
     except (RecallLedgerError, OSError, sqlite3.Error, UnicodeError) as error:
-        print(f"error: {error}", file=sys.stderr)
+        print(f"error: {_terminal_text(error)}", file=sys.stderr)
         return 1
     return 0
 
@@ -83,13 +83,13 @@ def _add_database_argument(parser: argparse.ArgumentParser) -> None:
 def _run_init(arguments: argparse.Namespace) -> None:
     with closing(connect_database(arguments.db, create=True)) as connection:
         initialize_database(connection)
-    print(f"Initialized ledger: {arguments.db}")
+    print(f"Initialized ledger: {_terminal_text(arguments.db)}")
 
 
 def _run_import(arguments: argparse.Namespace) -> None:
     with closing(connect_database(arguments.db)) as connection:
         imported = import_inventory_csv(connection, arguments.file)
-    print(f"Imported {imported} inventory item(s) from {arguments.file}")
+    print(f"Imported {imported} inventory item(s) from {_terminal_text(arguments.file)}")
 
 
 def _run_sync(arguments: argparse.Namespace) -> None:
@@ -106,7 +106,7 @@ def _run_sync(arguments: argparse.Namespace) -> None:
             records = fetch_recall_records(since)
             source = f"CPSC LastPublishDateStart={since}"
         synced = upsert_recalls(connection, records)
-    print(f"Synced {synced} recall record(s) from {source}")
+    print(f"Synced {synced} recall record(s) from {_terminal_text(source)}")
 
 
 def _run_check(arguments: argparse.Namespace) -> None:
@@ -122,13 +122,26 @@ def _run_check(arguments: argparse.Namespace) -> None:
     print(f"Found {len(matches)} active recall match(es):")
     for match in matches:
         print(f"\n[{match['match_id']}] {match['match_type'].upper()} / {match['review_status']}")
-        print(f"Item: {match['item_id']} — {match['brand']} {match['item_name']}")
-        print(f"Recall: {match['recall_number']} — {match['recall_title']}")
-        print(f"Evidence: {match['reason']}")
-        print(f"Official notice: {match['url']}")
+        print(
+            f"Item: {_terminal_text(match['item_id'])} — "
+            f"{_terminal_text(match['brand'])} {_terminal_text(match['item_name'])}"
+        )
+        print(
+            f"Recall: {_terminal_text(match['recall_number'])} — "
+            f"{_terminal_text(match['recall_title'])}"
+        )
+        print(f"Evidence: {_terminal_text(match['reason'])}")
+        print(f"Official notice: {_terminal_text(match['url'])}")
 
 
 def _run_review(arguments: argparse.Namespace) -> None:
     with closing(connect_database(arguments.db)) as connection:
         review_match(connection, arguments.match_id, arguments.status)
     print(f"Match {arguments.match_id} marked {arguments.status}")
+
+
+def _terminal_text(value: object) -> str:
+    return "".join(
+        character if character.isprintable() else f"\\u{ord(character):04x}"
+        for character in str(value)
+    )

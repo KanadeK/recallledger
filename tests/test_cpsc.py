@@ -61,6 +61,21 @@ class CpscBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(RecallLedgerError, "YYYY-MM-DD"):
             build_recall_url("08/01/2026")
 
+    def test_malformed_publish_date_is_rejected_before_storage(self):
+        payload = [
+            {
+                "RecallID": 10930,
+                "RecallNumber": "26702",
+                "RecallDate": "2026-08-13T00:00:00",
+                "LastPublishDate": "not-a-date",
+                "Title": "Ceiling fans recalled",
+                "URL": "https://www.cpsc.gov/Recalls/2026/example",
+            }
+        ]
+
+        with self.assertRaisesRegex(RecallLedgerError, "LastPublishDate"):
+            parse_recall_records(payload)
+
     def test_fetch_parses_the_http_json_response(self):
         payload = [
             {

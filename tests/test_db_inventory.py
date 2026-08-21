@@ -60,6 +60,20 @@ class InventoryPersistenceTests(unittest.TestCase):
                 with self.assertRaisesRegex(RecallLedgerError, "missing required columns"):
                     import_inventory_csv(connection, csv_path)
 
+    def test_import_requires_canonical_purchase_date(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            csv_path = root / "inventory.csv"
+            csv_path.write_text(
+                "item_id,brand,name,purchase_date\nfan,Hampton Bay,Fan,20240501\n",
+                encoding="utf-8",
+            )
+            with closing(connect_database(root / "ledger.db", create=True)) as connection:
+                initialize_database(connection)
+
+                with self.assertRaisesRegex(RecallLedgerError, "YYYY-MM-DD"):
+                    import_inventory_csv(connection, csv_path)
+
 
 if __name__ == "__main__":
     unittest.main()

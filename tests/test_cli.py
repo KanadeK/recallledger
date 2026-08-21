@@ -48,7 +48,7 @@ class CliWorkflowTests(unittest.TestCase):
                             "RecallNumber": "26702",
                             "RecallDate": "2026-08-13T00:00:00",
                             "LastPublishDate": "2026-08-20T00:00:00",
-                            "Title": "Hampton Bay Halwin Ceiling Fans Recalled",
+                            "Title": "Hampton Bay Halwin \u001b[31mCeiling Fans Recalled",
                             "Description": "The fan blades can detach.",
                             "URL": "https://www.cpsc.gov/Recalls/2026/example",
                             "Products": [
@@ -78,6 +78,8 @@ class CliWorkflowTests(unittest.TestCase):
             matches = json.loads(output)
             self.assertEqual(exit_code, 0)
             self.assertEqual({match["match_type"] for match in matches}, {"exact", "candidate"})
+            _, human_output, _ = self.run_cli("check", "--db", str(database))
+            self.assertNotIn("\u001b", human_output)
 
             candidate = next(match for match in matches if match["match_type"] == "candidate")
             self.assertEqual(
