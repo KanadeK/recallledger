@@ -6,15 +6,14 @@ https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Info
 
 from __future__ import annotations
 
-from datetime import date
 import json
+from datetime import date
 from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from recallledger.errors import RecallLedgerError
-
 
 CPSC_RECALL_ENDPOINT = "https://www.saferproducts.gov/RestWebServices/Recall"
 USER_AGENT = "RecallLedger/0.1 (+https://github.com/KanadeK/recallledger)"
@@ -106,7 +105,9 @@ def fetch_recall_records(since: str, *, timeout: float = 30) -> list[dict]:
             except json.JSONDecodeError as error:
                 raise RecallLedgerError("CPSC returned invalid JSON") from error
     except (URLError, TimeoutError) as error:
-        raise RecallLedgerError(f"CPSC request failed: {error.reason if isinstance(error, URLError) else error}") from error
+        raise RecallLedgerError(
+            f"CPSC request failed: {error.reason if isinstance(error, URLError) else error}"
+        ) from error
     return parse_recall_records(payload)
 
 

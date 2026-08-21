@@ -1,0 +1,34 @@
+[
+  {
+    "RecallID": 10930,
+    "RecallNumber": "26702",
+    "RecallDate": "2026-08-13T00:00:00",
+    "Description": "",
+    "URL": "https://www.cpsc.gov/Recalls/2026/Hampton-Bay-Halwin-52-Inch-Ceiling-Fans-Recalled-Due-to-Impact-and-Injury-Hazards-Manufactured-by-Youngo-Limited",
+    "Title": "Hampton Bay Halwin 52-Inch Ceiling Fans Recalled Due to Impact and Injury Hazards; Manufactured by Youngo Limited",
+    "LastPublishDate": "2026-08-14T00:00:00",
+    "Products": [
+      {
+        "Name": "Hampton Bay Halwin 52-inch Indoor/Outdoor Ceiling Fans",
+        "Description": "",
+        "Model": "",
+        "Type": "",
+        "CategoryID": "",
+        "NumberOfUnits": "About 9,460"
+      }
+    ],
+    "ProductUPCs": [
+      { "UPC": "840059614922" },
+      { "UPC": "840059615370" }
+    ],
+    "Manufacturers": [
+      { "Name": "Youngo Limited, of Huizhou, China", "CompanyID": "" }
+    ],
+    "Hazards": [
+      {
+        "Name": "The fan blades can separate from the fan motor flywheel, posing impact and injury hazards to consumers."
+      }
+    ],
+    "Remedies": []
+  }
+]

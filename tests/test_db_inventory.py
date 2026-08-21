@@ -28,15 +28,17 @@ class InventoryPersistenceTests(unittest.TestCase):
                 row = connection.execute(
                     "SELECT item_id, name, upc FROM inventory_items"
                 ).fetchone()
-                self.assertEqual(dict(row), {
-                    "item_id": "fan-bedroom",
-                    "name": "Halwin Ceiling Fan",
-                    "upc": "840059614922",
-                })
+                self.assertEqual(
+                    dict(row),
+                    {
+                        "item_id": "fan-bedroom",
+                        "name": "Halwin Ceiling Fan",
+                        "upc": "840059614922",
+                    },
+                )
 
                 csv_path.write_text(
-                    "item_id,brand,name\n"
-                    "fan-bedroom,Hampton Bay,Halwin 52-Inch Ceiling Fan\n",
+                    "item_id,brand,name\nfan-bedroom,Hampton Bay,Halwin 52-Inch Ceiling Fan\n",
                     encoding="utf-8",
                 )
                 import_inventory_csv(connection, csv_path)

@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
 from difflib import SequenceMatcher
-import re
-import unicodedata
-
+from typing import Any
 
 MODEL_TOKEN = re.compile(r"[A-Za-z0-9]+(?:[-._/][A-Za-z0-9]+)*")
 
@@ -26,10 +26,12 @@ def normalize_identifier(value: object) -> str:
 
 def normalize_text(value: object) -> str:
     text = unicodedata.normalize("NFKC", str(value or "")).casefold()
-    return " ".join("".join(character if character.isalnum() else " " for character in text).split())
+    return " ".join(
+        "".join(character if character.isalnum() else " " for character in text).split()
+    )
 
 
-def _brand_aligned(item: Mapping[str, object], recall: Mapping[str, object]) -> bool:
+def _brand_aligned(item: Mapping[str, Any], recall: Mapping[str, Any]) -> bool:
     brand = normalize_text(item.get("brand"))
     if not brand:
         return False
@@ -42,7 +44,7 @@ def _brand_aligned(item: Mapping[str, object], recall: Mapping[str, object]) -> 
     return f" {brand} " in f" {haystack} "
 
 
-def _model_matches(model: str, products: list[Mapping[str, object]]) -> bool:
+def _model_matches(model: str, products: list[Mapping[str, Any]]) -> bool:
     wanted = normalize_identifier(model)
     if not wanted:
         return False
@@ -56,9 +58,7 @@ def _model_matches(model: str, products: list[Mapping[str, object]]) -> bool:
     return False
 
 
-def match_item(
-    item: Mapping[str, object], recall: Mapping[str, object]
-) -> MatchEvidence | None:
+def match_item(item: Mapping[str, Any], recall: Mapping[str, Any]) -> MatchEvidence | None:
     """Return the strongest evidence for one item/recall pair."""
 
     item_upc = normalize_identifier(item.get("upc"))

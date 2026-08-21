@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import closing
 import json
-from pathlib import Path
 import sqlite3
 import sys
-from typing import Sequence
+from collections.abc import Sequence
+from contextlib import closing
+from pathlib import Path
 
 from recallledger import __version__
 from recallledger.cpsc import fetch_recall_records, load_recall_file

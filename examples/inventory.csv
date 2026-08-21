@@ -1,0 +1,4 @@
+item_id,brand,name,model,upc,serial,purchase_date,notes
+fan-bedroom,Hampton Bay,Hampton Bay Halwin 52-inch Indoor/Outdoor Ceiling Fans,,840059614922,,2024-05-01,Bedroom fan used for the exact UPC example
+fan-guest,Hampton Bay,Hampton Bay Halwin 52-inch Indoor/Outdoor Ceiling Fan,,,,,Guest room fan used for the candidate example
+toaster-kitchen,Northwind,Four-Slice Toaster,NW-400,000111222333,,2025-02-10,Nonmatching control item

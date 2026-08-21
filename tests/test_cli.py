@@ -9,6 +9,25 @@ from recallledger.cli import main
 
 
 class CliWorkflowTests(unittest.TestCase):
+    def test_checked_in_examples_produce_exact_and_candidate_matches(self):
+        project_root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "ledger.db"
+            inventory = project_root / "examples" / "inventory.csv"
+            recalls = project_root / "examples" / "cpsc-recalls.sample.json"
+
+            self.assertEqual(self.run_cli("init", "--db", str(database))[0], 0)
+            self.assertEqual(self.run_cli("import", str(inventory), "--db", str(database))[0], 0)
+            self.assertEqual(
+                self.run_cli("sync", "--file", str(recalls), "--db", str(database))[0],
+                0,
+            )
+            exit_code, output, _ = self.run_cli("check", "--json", "--db", str(database))
+
+            self.assertEqual(exit_code, 0)
+            matches = json.loads(output)
+            self.assertEqual({match["match_type"] for match in matches}, {"exact", "candidate"})
+
     def test_offline_workflow_finds_and_reviews_owned_products(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -50,16 +69,12 @@ class CliWorkflowTests(unittest.TestCase):
             )
 
             self.assertEqual(self.run_cli("init", "--db", str(database))[0], 0)
-            self.assertEqual(
-                self.run_cli("import", str(inventory), "--db", str(database))[0], 0
-            )
+            self.assertEqual(self.run_cli("import", str(inventory), "--db", str(database))[0], 0)
             self.assertEqual(
                 self.run_cli("sync", "--file", str(recalls), "--db", str(database))[0],
                 0,
             )
-            exit_code, output, _ = self.run_cli(
-                "check", "--json", "--db", str(database)
-            )
+            exit_code, output, _ = self.run_cli("check", "--json", "--db", str(database))
             matches = json.loads(output)
             self.assertEqual(exit_code, 0)
             self.assertEqual({match["match_type"] for match in matches}, {"exact", "candidate"})

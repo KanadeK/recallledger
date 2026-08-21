@@ -10,7 +10,6 @@ from recallledger.db import (
     upsert_recalls,
 )
 
-
 RECALL = {
     "recall_id": 10930,
     "recall_number": "26702",
@@ -30,21 +29,19 @@ RECALL = {
 
 class RecallPersistenceTests(unittest.TestCase):
     def test_upsert_tracks_latest_publish_date(self):
-        with tempfile.TemporaryDirectory() as directory:
-            with closing(
-                connect_database(Path(directory) / "ledger.db", create=True)
-            ) as connection:
-                initialize_database(connection)
-                self.assertIsNone(latest_publish_date(connection))
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            closing(connect_database(Path(directory) / "ledger.db", create=True)) as connection,
+        ):
+            initialize_database(connection)
+            self.assertIsNone(latest_publish_date(connection))
 
-                self.assertEqual(upsert_recalls(connection, [RECALL]), 1)
+            self.assertEqual(upsert_recalls(connection, [RECALL]), 1)
 
-                self.assertEqual(latest_publish_date(connection), "2026-08-20")
-                stored = connection.execute(
-                    "SELECT recall_number, title FROM recalls"
-                ).fetchone()
-                self.assertEqual(stored["recall_number"], "26702")
-                self.assertIn("Hampton Bay", stored["title"])
+            self.assertEqual(latest_publish_date(connection), "2026-08-20")
+            stored = connection.execute("SELECT recall_number, title FROM recalls").fetchone()
+            self.assertEqual(stored["recall_number"], "26702")
+            self.assertIn("Hampton Bay", stored["title"])
 
 
 if __name__ == "__main__":

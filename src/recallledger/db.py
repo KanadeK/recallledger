@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import csv
-from datetime import date, datetime, timezone
 import json
-from pathlib import Path
 import sqlite3
+from datetime import UTC, date, datetime
+from pathlib import Path
 
 from recallledger.errors import RecallLedgerError
 from recallledger.matching import match_item
-
 
 INVENTORY_FIELDS = (
     "item_id",
@@ -294,4 +293,4 @@ def review_match(connection: sqlite3.Connection, match_id: int, status: str) -> 
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")

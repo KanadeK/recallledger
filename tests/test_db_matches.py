@@ -13,7 +13,6 @@ from recallledger.db import (
     upsert_recalls,
 )
 
-
 RECALL = {
     "recall_id": 10930,
     "recall_number": "26702",
@@ -22,9 +21,7 @@ RECALL = {
     "title": "Hampton Bay Halwin 52-Inch Ceiling Fans Recalled",
     "description": "The fan blades can detach during use.",
     "url": "https://www.cpsc.gov/Recalls/2026/example",
-    "products": [
-        {"name": "Halwin 52-Inch Ceiling Fans", "description": "", "model": ""}
-    ],
+    "products": [{"name": "Halwin 52-Inch Ceiling Fans", "description": "", "model": ""}],
     "upcs": ["840059614922"],
     "manufacturers": ["Youngo Limited"],
     "hazards": ["Impact and injury hazards"],
@@ -67,6 +64,7 @@ class MatchPersistenceTests(unittest.TestCase):
                 recompute_matches(connection)
                 active_ids = {row["item_id"] for row in list_active_matches(connection)}
                 self.assertEqual(active_ids, {"fan-exact"})
+
 
 if __name__ == "__main__":
     unittest.main()

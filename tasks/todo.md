@@ -7,9 +7,9 @@
 - [x] Implement and test matching kernel.
 - [x] Implement and test SQLite inventory/review workflow.
 - [x] Implement and test CPSC sync and CLI.
-- [ ] Add example data and runnable acceptance flow.
-- [ ] Add README, troubleshooting, contribution, security, and changelog docs.
-- [ ] Add cross-platform CI and package build.
+- [x] Add example data and runnable acceptance flow.
+- [x] Add README, troubleshooting, contribution, security, and changelog docs.
+- [x] Add cross-platform CI and package build.
 - [ ] Complete local quality, security, live-sync, and release self-checks.
 - [ ] Commit, push public repository, tag, and publish `v0.1.0`.
 - [ ] Verify GitHub CI/release and notify the user through Gmail.

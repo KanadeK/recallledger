@@ -33,9 +33,7 @@ class MatchItemTests(unittest.TestCase):
         }
         recall = {
             "title": "Northwind portable heaters recalled",
-            "products": [
-                {"name": "Portable heater", "model": "NW-100, NW-200 and NW-300"}
-            ],
+            "products": [{"name": "Portable heater", "model": "NW-100, NW-200 and NW-300"}],
             "upcs": [],
             "manufacturers": ["Northwind Appliances"],
         }
