@@ -11,6 +11,9 @@ license = { text = "MIT" }
 authors = [{ name = "KanadeK" }]
 dependencies = []
 
+[project.scripts]
+recallledger = "recallledger.cli:main"
+
 [project.urls]
 Homepage = "https://github.com/KanadeK/recallledger"
 Issues = "https://github.com/KanadeK/recallledger/issues"

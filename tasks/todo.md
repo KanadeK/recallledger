@@ -6,7 +6,7 @@
 - [x] Record specification, architecture decision, and implementation plan.
 - [x] Implement and test matching kernel.
 - [x] Implement and test SQLite inventory/review workflow.
-- [ ] Implement and test CPSC sync and CLI.
+- [x] Implement and test CPSC sync and CLI.
 - [ ] Add example data and runnable acceptance flow.
 - [ ] Add README, troubleshooting, contribution, security, and changelog docs.
 - [ ] Add cross-platform CI and package build.
