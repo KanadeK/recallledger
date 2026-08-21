@@ -4,7 +4,7 @@
 - [x] Research direct and adjacent GitHub projects.
 - [x] Select a distinct concept and define v0.1 scope.
 - [x] Record specification, architecture decision, and implementation plan.
-- [ ] Implement and test matching kernel.
+- [x] Implement and test matching kernel.
 - [ ] Implement and test SQLite inventory/review workflow.
 - [ ] Implement and test CPSC sync and CLI.
 - [ ] Add example data and runnable acceptance flow.

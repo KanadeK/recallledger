@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recallledger"
+version = "0.1.0"
+description = "Match a local household inventory against official CPSC recalls."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "KanadeK" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/KanadeK/recallledger"
+Issues = "https://github.com/KanadeK/recallledger/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
