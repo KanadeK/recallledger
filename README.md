@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KanadeK/recallledger/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/recallledger/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **Know when something you own appears in an official product recall.**
 
@@ -168,4 +168,4 @@ official notice as the authority and follow the manufacturer's/CPSC remedy.
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.0](LICENSE)
